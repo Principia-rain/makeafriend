@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Make a Friend Here!</title>
+        <style>
+            .card {
+                background-color: lightgrey;
+                border-radius: 30px;
+                padding: 30px 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                text-align: center;
+                width: 320px;
+                margin: 30px;
+            }
+            body {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                margin: 0;
+                background-color: #f0f0f0;
+            }
+            button {
+                border: none;
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                font-size: 28px;
+                margin:0 8px;
+                cursor: pointer;
+            }
+            .like {
+                background-color: #fce4ec;
+                color: #e91e63;
+            }
+
+            .pass {
+                background-color: #eceff1;
+                color: #78909c;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>在这里遇见朋友！</h1>
+        <p>欢迎来到我们的交友平台！</p>
+
+        <div class="card">
+            <div id="avatar">😊</div>
+            <h2 id="name"></h2>
+            <p id="info"></p>
+            <button class="like" onclick="likeFriend()">❤️</button>
+            <button class="pass" onclick="skipFriend()">✖️</button>
+        </div>
+
+        <p id="likeCount">❤️ 已喜欢 0 人</p>
+
+        <p style="text-align: center; color: gray;">
+            © 2026 交友平台. 保留所有权利。
+        </p>
+
+        <script>
+            const friends = [
+                { name: "朋友1", info: "这是朋友1的介绍。", avatar: "😊" },
+                { name: "朋友2", info: "这是朋友2的介绍。", avatar: "😎" },
+                { name: "朋友3", info: "这是朋友3的介绍。", avatar: "🤓" },
+                { name: "朋友4", info: "这是朋友4的介绍。", avatar: "🥳" },
+                { name: "朋友5", info: "这是朋友5的介绍。", avatar: "🤩" }
+            ];
+            let currentIndex = 0;
+            let likeList = [];
+            let savedLikes = localStorage.getItem('myLikes');
+            if (savedLikes) {
+                likedList = JSON.parse(savedLikes);
+            } else {
+                likedList = [];
+            }
+            function showFriend(){
+                if (currentIndex >= friends.length) {
+                    document.getElementById("name").textContent = "🎉 已全部看完！";
+                    document.getElementById("info").textContent = "你已心动 " + likedList.length + " 位";
+                    document.getElementById("avatar").textContent = "💘";
+                    return;
+                }
+                let friend = friends[currentIndex];
+                document.getElementById("name").textContent = friend.name;
+                document.getElementById("info").textContent = friend.info;
+                document.getElementById("avatar").textContent = friend.avatar;
+                updateCount();
+            }
+            function likeFriend() {
+                let friend = friends[currentIndex];
+                if (!likedList.includes(friend.name)) {
+                    likedList.push(friend.name);
+                    localStorage.setItem('myLikes', JSON.stringify(likedList));
+                }
+                currentIndex = currentIndex + 1;
+                showFriend();
+            }
+            function skipFriend() {
+                currentIndex = currentIndex + 1;
+                showFriend();
+            }
+            function updateCount() {
+                document.getElementById('likeCount').textContent = '❤️ 已心动 ' + likedList.length + ' 人';
+            }
+            updateCount();
+            showFriend();
+        </script>
+    </body>
+</html>
